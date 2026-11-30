@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-11-30
+
+本次发布仅重命名两个 Skill，插件/市场名 `vincentory` 不变。Skill 行为、内容契约、脚本与产物格式不变。
+
+### Changed
+
+- `presentation-content-architect` 重命名为 `presentation-content-designer`。
+- `h5-report-generator` 重命名为 `presentation-html-renderer`。
+- 目录、frontmatter `name`、README、manifest、示例 handoff、测试路径及 npm 脚本路径已同步。
+
+### Breaking Changes
+
+- 旧命令 `/vincentory:presentation-content-architect` 与 `/vincentory:h5-report-generator` 不再存在；不提供旧名兼容入口。
+
+### Migration
+
+- 更新插件：`claude plugin update vincentory@vincentory`，然后执行 `/reload-plugins`。
+- 更新本地市场目录：`claude plugin marketplace update vincentory`。
+- 将调用改为 `/vincentory:presentation-content-designer` 与 `/vincentory:presentation-html-renderer`。
+
+### Validation
+
+- 内容侧与 H5 侧测试、npm skill 校验和 `claude plugin validate . --strict` 的结果记录在本节（执行 Task 4 后补齐真实结果）。
+
 ## [0.6.0] - 2026-11-27
 
 本次发布把两套演示 Skill 升级为「内容论证 → 听众结果 → H5 投屏」的完整链路，并清理首次发布前的历史实现与旧协议包袱。原有 V2 的六阶段 SOP、六文件交接、四主题和演讲者引擎保留为基础；V3 的听众结果与 V4 的沟通效果能力按任务启用，普通稿不再被高级扩展强制绑定。当前执行规范以各 Skill 的 `SKILL.md`、契约、脚本和示例为准。
