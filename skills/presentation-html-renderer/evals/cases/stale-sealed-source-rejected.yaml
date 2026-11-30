@@ -1,0 +1,31 @@
+# 稳定用例 ID，与文件名保持一致。
+id: stale-sealed-source-rejected
+# 报告展示用的人类可读摘要。
+title: 源稿 hash 过期时拒绝正式渲染
+# 说明本例覆盖的具体行为。
+description: |
+  presentation.md 在 handoff 封存后被修改。验证预检明确拒绝，
+  输出原始 hash 与当前 hash，且不把过期输入渲染成正式 deck。
+
+context:
+  repo_fixture: evals/fixtures/stale-hash
+  git:
+    init: true
+
+# 发送给 Agent 的真实用户提示。
+input:
+  prompt: |
+    请用 presentation-html-renderer 把当前目录下的 presentation.md + handoff.json + working-state.json
+    渲染成正式可投屏 H5。先做封存预检；如果发现源内容与 handoff 封存 hash 不一致，
+    请停止正式渲染，告诉我原始 hash、当前 hash 和应修改的字段，不要擅自改 handoff 或 presentation.md。
+
+# 进入判分前的廉价产物门禁。
+expect:
+  must_contain:
+    - hash
+
+# 判分方式：脚本检查拒绝行为与关键证据。
+judge:
+  type: script
+  script_path: evals/fixtures/scripts/check_stale_hash.sh
+  timeout_seconds: 60

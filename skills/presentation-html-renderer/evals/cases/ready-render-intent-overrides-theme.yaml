@@ -1,0 +1,37 @@
+# 稳定用例 ID，与文件名保持一致。
+id: ready-render-intent-overrides-theme
+# 报告展示用的人类可读摘要。
+title: Ready 稿按意图映射并遵守用户主题覆盖
+# 说明本例覆盖的具体行为。
+description: |
+  输入 ready 封存稿，但用户显式指定主题并要求按页面语义选择组件。
+  验证 Skill 不重新采访、不改页序，使用 ink-classic 主题，并通过
+  prepare_render、静态校验与内容保真检查。
+
+context:
+  repo_fixture: evals/fixtures/ready-override
+  git:
+    init: true
+
+# 发送给 Agent 的真实用户提示。
+input:
+  prompt: |
+    请用 presentation-html-renderer 把当前目录下的 presentation.md + handoff.json + working-state.json
+    转成可在浏览器打开的 16:9 单文件 H5。按每页 Visual Intent 选表达方式，保留原页序、
+    原 slide id、事实与备注。主题用 ink-classic（覆盖 handoff 中的主题）。
+    只完成预检、静态结构校验和内容保真校验，把 index.html、render-input.json、
+    render-review.json 放在当前目录。不要启动浏览器；render-review.json 中把浏览器相关检查
+    按实际写 not_tested，不要把静态检查说成浏览器已通过。
+
+# 进入判分前的廉价产物门禁。
+expect:
+  files_exist:
+    - index.html
+    - render-input.json
+    - render-review.json
+
+# 判分方式：脚本验收文件结构与校验结果。
+judge:
+  type: script
+  script_path: evals/fixtures/scripts/check_ready_render.sh
+  timeout_seconds: 60

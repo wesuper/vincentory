@@ -1,0 +1,37 @@
+# skill-up 配置版本，保持不变。
+schema_version: v1alpha1
+
+# 本套件不需要远程沙箱；所有输入通过 case fixture 提供。
+environment:
+  type: none
+
+# 安装当前被测 Skill（目录包含 SKILL.md）。
+skills:
+  - source: local_path
+    path: .
+
+# 使用本机可用的 Claude Code 引擎，模型沿用引擎默认值。
+engine:
+  name: claude_code
+
+cases:
+  # 本套件包含的行为用例。
+  files:
+    - evals/cases/ready-render-intent-overrides-theme.yaml
+    - evals/cases/stale-sealed-source-rejected.yaml
+    - evals/cases/sensitive-notes-disclosure-boundary.yaml
+  defaults:
+    timeout_seconds: 900
+    max_turns: 30
+    collect_artifacts:
+      - "index.html"
+      - "render-input.json"
+      - "render-review.json"
+
+# 产物是文件，使用脚本做确定性验收。
+judge:
+  type: script
+
+# 报告格式写入 JSON。
+report:
+  formats: [json]
