@@ -1,4 +1,4 @@
-# H5 Report Generator
+# Presentation HTML Renderer
 
 独立 Skill，入口 `SKILL.md`。把现成内容预检后转换成 16:9、可离线演示的单文件 H5：按信息关系选择图表、流程、对照矩阵或精炼文字，保留演讲备注与必要限制，再做装配、保真、视觉与浏览器验收。
 
@@ -49,4 +49,4 @@ python3 tests/run.py
 
 `assets/` 保存可复用 HTML/CSS/JS 模板与四套主题（`light-gradient` 默认、`kraft-paper`、`dune`、`ink-classic`）；主题只由 CSS 变量实现。`references/page-templates.md` 说明组件、备注契约与快捷键，`references/theme-guide.md` 说明主题扩展。修改主题后运行 `python3 scripts/theme_contrast.py .`，修改模板或引擎后运行 `python3 scripts/sync-template.py .`。`tests/` 保存独立回归测试，行为评估见 `references/evaluation.md`。
 
-`examples/` 是合成、可运行的输入与输出结构示例，内容真源在 `presentation-content-architect/examples/`；不要把示例业务结论当真实数据引用。
+`examples/` 是合成、可运行的输入与输出结构示例，内容真源在 `presentation-content-designer/examples/`；不要把示例业务结论当真实数据引用。

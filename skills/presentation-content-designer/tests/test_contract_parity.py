@@ -11,7 +11,7 @@ import hashlib, unittest
 from pathlib import Path
 
 SKILL=Path(__file__).resolve().parents[1]
-SIBLING=SKILL.parent/'h5-report-generator'
+SIBLING=SKILL.parent/'presentation-html-renderer'
 PAIRS=[
     ('scripts/evaluate_effectiveness.py','scripts/evaluate_effectiveness.py'),
     ('references/effectiveness-contract.md','references/effectiveness-contract.md'),
@@ -34,7 +34,7 @@ class ContractParity(unittest.TestCase):
                 a,b=SKILL/mine,SIBLING/theirs
                 self.assertTrue(a.is_file(),f'missing {a}')
                 self.assertTrue(b.is_file(),f'missing {b}')
-                self.assertEqual(sha(a),sha(b),f'{mine} drifted from h5-report-generator/{theirs}')
+                self.assertEqual(sha(a),sha(b),f'{mine} drifted from presentation-html-renderer/{theirs}')
     def test_example_fixture_matches_content_source(self):
         source=SKILL/'examples'; fixture=SIBLING/'examples'
         self.assertTrue(fixture.is_dir(),f'missing {fixture}')
@@ -45,7 +45,7 @@ class ContractParity(unittest.TestCase):
             with self.subTest(file=name):
                 self.assertTrue((source/name).is_file(),f'missing content source {name}')
                 self.assertEqual(sha(source/name),sha(fixture/name),
-                    f'examples/{name} drifted from presentation-content-architect/examples/{name}')
+                    f'examples/{name} drifted from presentation-content-designer/examples/{name}')
 
 if __name__=='__main__':unittest.main()
 

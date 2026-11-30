@@ -13,7 +13,7 @@
     "success_signal": "能复述为什么不承诺收益、列出启动前必须确认的输入及退出条件"
   },
   "adapter": {
-    "name": "h5-report-generator",
+    "name": "presentation-html-renderer",
     "theme": "dune",
     "profile": "adaptive"
   },

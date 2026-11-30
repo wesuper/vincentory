@@ -1,4 +1,4 @@
-# Presentation Content Architect
+# Presentation Content Designer
 
 独立 Skill，入口 `SKILL.md`。把零散想法、提纲、访谈纪要或已有稿转换为面向特定听众的论证结构、精炼页面内容、详细口述备注、证据台账与交接状态。只产出 Markdown/JSON 内容真源，不生成 HTML/CSS，不绑定主题或渲染器。
 
@@ -12,10 +12,10 @@
 ## 使用方式
 
 ```
-使用 presentation-content-architect。我要面向<听众>做<场景>汇报：先从听众的决策标准反推主线，澄清关键缺口；每页要带来新的、可核查的判断依据。优先结构化视觉关系，画面文字提炼，详细推理和异议放备注。输出完整内容真源。
+使用 presentation-content-designer。我要面向<听众>做<场景>汇报：先从听众的决策标准反推主线，澄清关键缺口；每页要带来新的、可核查的判断依据。优先结构化视觉关系，画面文字提炼，详细推理和异议放备注。输出完整内容真源。
 ```
 
-任务能被单个 Skill 覆盖时直接使用，不必串联渲染 Skill。材料已成熟、只需要排版时交给 `h5-report-generator`。
+任务能被单个 Skill 覆盖时直接使用，不必串联渲染 Skill。材料已成熟、只需要排版时交给 `presentation-html-renderer`。
 
 在 Skill 根目录运行：
 

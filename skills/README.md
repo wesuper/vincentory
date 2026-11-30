@@ -89,8 +89,8 @@ description: <何时触发 + 能做什么>
 
 | Skill | 何时选它 | 主要产物 |
 |---|---|---|
-| [presentation-content-architect](presentation-content-architect/SKILL.md) | 内容尚未成形：需要澄清听众目标、建立主张与证据、逐页写稿和反方预演 | Markdown/JSON 内容真源与交接文件 |
-| [h5-report-generator](h5-report-generator/SKILL.md) | 内容已可用：需要生成或改版可投屏的 H5 网页幻灯片、换主题、补演讲者视图 | 单文件 HTML 与渲染记录 |
+| [presentation-content-designer](presentation-content-designer/SKILL.md) | 内容尚未成形：需要澄清听众目标、建立主张与证据、逐页写稿和反方预演 | Markdown/JSON 内容真源与交接文件 |
+| [presentation-html-renderer](presentation-html-renderer/SKILL.md) | 内容已可用：需要生成或改版可投屏的 H5 网页幻灯片、换主题、补演讲者视图 | 单文件 HTML 与渲染记录 |
 
 > 触发词、分步流程与限制的权威版本在各 Skill 的 `SKILL.md`；上表只做一句定位。下面的协作主线描述两者组合时的共同约定，单 Skill 使用时以其入口为准。
 
@@ -98,7 +98,7 @@ description: <何时触发 + 能做什么>
 
 两个 Skill 合起来覆盖「内容成形 → 可投屏演示」：目标不是把材料装进漂亮模板，而是让听众理解、核查、记住关键判断，并推进合适的下一步。观众页图表优先、文字精炼，讲者备注展开推理与案例。
 
-| 维度 | presentation-content-architect | h5-report-generator |
+| 维度 | presentation-content-designer | presentation-html-renderer |
 |---|---|---|
 | 输入 | 零散想法、提纲、访谈纪要、参考材料，或需要重构的旧稿 | 成熟稿、`presentation.md` + `handoff.json`，或内容 Skill 的六文件交付 |
 | 负责 | 听众目标、澄清、主张与证据、主线、逐页信息增量与口述、反方预演 | 预检、视觉关系路由、模板装配、文字保真、演讲者视图与验收 |
@@ -114,7 +114,7 @@ description: <何时触发 + 能做什么>
 **场景 A：只有想法，需要深度共创。单独使用内容架构师。**
 
 ```text
-使用 presentation-content-architect。
+使用 presentation-content-designer。
 
 我准备进行一次面向公司领导的技术战略汇报，但目前只有一些零散想法。
 
@@ -126,7 +126,7 @@ description: <何时触发 + 能做什么>
 **场景 B：内容已经成熟，只需要视觉化。单独使用 H5 生成器。**
 
 ```text
-使用 h5-report-generator，将我提供的现有汇报材料转换为可投屏的 H5 演示文稿。
+使用 presentation-html-renderer，将我提供的现有汇报材料转换为可投屏的 H5 演示文稿。
 
 不要重新进行内容策划，也不要擅自修改核心观点、数据和结论。根据每页的信息任务选择合适的视觉表达方式，保留演讲者备注及必要的证据限定。
 
@@ -136,7 +136,7 @@ description: <何时触发 + 能做什么>
 **场景 C：从零散想法到最终演示。组合使用两份 Skill。**
 
 ```text
-组合使用 presentation-content-architect 和 h5-report-generator。
+组合使用 presentation-content-designer 和 presentation-html-renderer。
 
 第一阶段：根据汇报场景、听众、预期结果和现有材料，协助我完成问题澄清、论证设计、内容生成及反方预演。
 
@@ -160,13 +160,13 @@ description: <何时触发 + 能做什么>
 
 ```bash
 claude plugin validate . --strict          # 或 npm run validate
-(cd skills/presentation-content-architect && python3 tests/run.py)
-(cd skills/h5-report-generator && python3 tests/run.py)
+(cd skills/presentation-content-designer && python3 tests/run.py)
+(cd skills/presentation-html-renderer && python3 tests/run.py)
 ```
 
 - `plugin validate` 只检查 `skills` 数组中的路径存在，**不校验** `SKILL.md` 的 frontmatter；`name` 与 `description` 需人工核对。
 - 测试必须在 Skill 根目录内运行；`tests/run.py` 会加载该 Skill 的 `scripts/` 模块，目录名含连字符时从仓库根直接发现会失败。
-- 存在共享契约副本时，一致性由 `presentation-content-architect/tests/test_contract_parity.py` 守住：它比对共享契约/schema/解析器与 H5 侧的示例副本，两份 Skill 同时存在时漂移即失败，单独安装时跳过。手工核对仍可用 `diff -rq`。
+- 存在共享契约副本时，一致性由 `presentation-content-designer/tests/test_contract_parity.py` 守住：它比对共享契约/schema/解析器与 H5 侧的示例副本，两份 Skill 同时存在时漂移即失败，单独安装时跳过。手工核对仍可用 `diff -rq`。
 - 本地开发可用 `./scripts/link-skills.sh` 把已发布 Skill 链接到 `~/.claude/skills/`。
 
 ## 能力演进与维护记录
