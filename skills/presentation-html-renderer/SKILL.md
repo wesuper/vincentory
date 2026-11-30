@@ -1,6 +1,6 @@
 ---
 name: presentation-html-renderer
-description: 将现成演示内容、提纲或 presentation.md / handoff.json 转换为可投屏的 16:9 单文件 H5 网页 PPT，按内容语义选择页面组件和主题，保留演讲备注、双屏、宫格、排练与答疑。适用于明确要求 HTML、H5、网页幻灯片、投屏演示、换主题或渲染已有稿；也可独立完成轻量内容整理。若主要任务是深度澄清、研究和论证，优先由内容架构 Skill 负责。
+description: 将现成演示内容、提纲或 presentation.md / handoff.json 转换为可投屏的 16:9 单文件 H5 网页 PPT，按内容语义选择页面组件和主题，保留演讲备注、双屏、宫格、排练与答疑。适用于明确要求 HTML、H5、网页幻灯片、投屏演示、换主题或渲染已有稿；也可独立完成轻量内容整理。若主要任务是深度澄清、研究和论证，优先由 `presentation-content-designer` 负责。
 ---
 
 # Presentation HTML Renderer

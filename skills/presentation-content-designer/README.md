@@ -15,7 +15,7 @@
 使用 presentation-content-designer。我要面向<听众>做<场景>汇报：先从听众的决策标准反推主线，澄清关键缺口；每页要带来新的、可核查的判断依据。优先结构化视觉关系，画面文字提炼，详细推理和异议放备注。输出完整内容真源。
 ```
 
-任务能被单个 Skill 覆盖时直接使用，不必串联渲染 Skill。材料已成熟、只需要排版时交给 `presentation-html-renderer`。
+任务能被单个 Skill 覆盖时直接使用，不必串联 `presentation-html-renderer`。材料已成熟、只需要排版时交给 `presentation-html-renderer`。
 
 在 Skill 根目录运行：
 
@@ -36,7 +36,7 @@ python3 tests/run.py
 3. **构建主线**：先 `claim-map.json` 再 `outline.md`，每页一个信息任务，标题给准确判断或待验证问题。
 4. **完整稿**：按契约写 `presentation.md` 与 `sources.md`；Visible 放结论、数据、证据标签与必要限制，Talk 与 Delivery 展开口述。
 5. **反方预演**：按 `references/quality-gates.md` 与 `references/slide-quality.md` 逐项评审并写入 `working-state.json`，不能成立的主张先修订。
-6. **交接**：生成 `handoff.json`、`working-state.json`，封存 revision 对应的 SHA-256 并校验；联用时把实际存在的六文件交给 H5 Skill。
+6. **交接**：生成 `handoff.json`、`working-state.json`，封存 revision 对应的 SHA-256 并校验；联用时把实际存在的六文件交给 `presentation-html-renderer`。
 
 ## 质量门禁
 
