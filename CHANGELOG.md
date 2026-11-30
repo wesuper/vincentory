@@ -27,7 +27,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Validation
 
-- 内容侧与 H5 侧测试、npm skill 校验和 `claude plugin validate . --strict` 的结果记录在本节（执行 Task 4 后补齐真实结果）。
+- `presentation-content-designer`：67 项测试通过（`python3 tests/run.py`）。
+- `presentation-html-renderer`：41 项测试通过（`python3 tests/run.py`）。
+- `npm run validate:skill` 通过：6 页/6 条备注结构校验 0 errors、0 warnings；4 个主题共 78 组对比度检查 0 项未达标。
+- `claude plugin validate . --strict` 未能通过：工具识别到两项新 Skill（`vincentory:presentation-content-designer`、`vincentory:presentation-html-renderer`），但严格模式将仓库根目录既有 `CLAUDE.md` 的警告视为错误：`root: CLAUDE.md at the plugin root is not loaded as project context. To ship context with your plugin, use a skill (skills/<name>/SKILL.md) instead.`。该警告在本次重命名前即存在，未在本版本处理。
 
 ## [0.6.0] - 2026-11-27
 
