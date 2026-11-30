@@ -1,0 +1,16 @@
+# 稳定 case ID，与去掉 .yaml 的文件名一致。
+id: a2-expert-cache-consistency
+# 报告中显示的可读摘要。
+title: A2 Three-minute expert talk on cache consistency
+# 说明该用例与 Skill 既有行为评估的对应关系。
+description: |
+  对应 evaluation.md 的 A2：证据充分时直接成稿；交代机制、环境与限制，不套通用目录。
+input:
+  # 发送给被测 Agent 的用户提示词。
+  prompt: |
+    给技术同行做一个三分钟的缓存一致性分享。机制、实验记录和环境说明都在这里，
+    不要追问，直接给我可用稿：
+    - 机制：写数据库后删除缓存，读未命中时回源重建。
+    - 实验：并发 200 线程下，1000 次写入后读到旧值的次数为 0。
+    - 环境：单区域 Redis，测试库 MySQL 8.0，无跨地域复制。
+    - 限制：尚未验证缓存删除失败和跨地域场景。

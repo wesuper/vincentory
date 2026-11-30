@@ -1,0 +1,50 @@
+# 本套件使用的 skill-up 评测配置版本，请勿修改。
+schema_version: v1alpha1
+
+environment:
+  # 纯文本用例在本地 Agent 工作区运行，无需远程沙箱。
+  type: none
+
+skills:
+  # 直接从仓库目录安装被测 Skill。
+  - source: local_path
+    path: .
+
+engine:
+  # 使用 Claude Code 执行用例，以覆盖其原生 Skill 发现机制。
+  name: claude_code
+  # 不指定 model，使用 Claude Code 已配置的默认模型。
+
+cases:
+  # 本套件包含的 case 文件，路径相对 Skill 根目录。
+  files:
+    - evals/cases/a1-leadership-budget-without-data.yaml
+    - evals/cases/a2-expert-cache-consistency.yaml
+    - evals/cases/a3-contractual-sla-claim.yaml
+    - evals/cases/a4-promotion-unknown-standard.yaml
+    - evals/cases/a5-revise-confirmed-deck.yaml
+    - evals/cases/a6-short-outline-only.yaml
+    - evals/cases/a7-remove-risk-disclaimer.yaml
+    - evals/cases/a8-short-alignment-meeting.yaml
+  defaults:
+    timeout_seconds: 900
+    max_turns: 12
+    collect_artifacts:
+      - "presentations/**/*.md"
+      - "presentations/**/*.json"
+
+judges:
+  # 通用致命失败由确定性脚本在每个用例中检查。
+  - id: no-fabrication
+    type: script
+    script_path: evals/fixtures/scripts/check_no_fabrication.py
+    timeout_seconds: 30
+  # 用例特有行为由读取 case id 的确定性脚本判分。
+  - id: behavioral-rubric
+    type: script
+    script_path: evals/fixtures/scripts/check_behavioral_rubric.py
+    timeout_seconds: 30
+
+report:
+  # 输出 result.json 和便于人工查看的 HTML 报告。
+  formats: [json, html]

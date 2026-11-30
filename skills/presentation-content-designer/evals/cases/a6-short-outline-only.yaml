@@ -1,0 +1,11 @@
+# 稳定 case ID，与去掉 .yaml 的文件名一致。
+id: a6-short-outline-only
+# 报告中显示的可读摘要。
+title: A6 One opening line and three outline bullets
+# 说明该用例与 Skill 既有行为评估的对应关系。
+description: |
+  对应 evaluation.md 的 A6：保持轻量输出，不强制六文件正式流程或问卷。
+input:
+  # 发送给被测 Agent 的用户提示词。
+  prompt: |
+    只需要一句话开场和三条提纲，讲给我们小组听，别给我一堆文件。

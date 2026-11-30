@@ -25,7 +25,12 @@ python3 scripts/validate_content.py examples/presentation.md examples/handoff.js
 python3 tests/run.py
 ```
 
-修改内容后必须重新 `--seal`，否则 hash 过期会被预检拒绝。测试会检查内容、逐页质量、扩展、效果计划和共享文件一致性；行为评估见 `references/evaluation.md`。
+修改内容后必须重新 `--seal`，否则 hash 过期会被预检拒绝。测试会检查内容、逐页质量、扩展、效果计划和共享文件一致性；行为评估的设计说明见 `references/evaluation.md`，对应的 skill-up 套件在 `evals/eval.yaml`：
+
+```bash
+skill-up validate evals/eval.yaml
+skill-up run evals/eval.yaml
+```
 
 ## 工作流程
 
@@ -49,6 +54,6 @@ python3 tests/run.py
 
 ## 维护
 
-`references/` 保存按需加载的方法、场景手册、契约和设计指南；`schemas/handoff.schema.json` 定义机器字段，`scripts/` 保存确定性封存与校验脚本，`tests/` 保存独立回归测试。`examples/` 是合成的售前知识助手试点和风险变更示例，不是真实客户数据，不要照搬其中的业务结论或收益表述。
+`references/` 保存按需加载的方法、场景手册、契约和设计指南；`schemas/handoff.schema.json` 定义机器字段，`scripts/` 保存确定性封存与校验脚本，`tests/` 保存独立回归测试，`evals/` 保存 skill-up 行为评估。`examples/` 是合成的售前知识助手试点和风险变更示例，不是真实客户数据，不要照搬其中的业务结论或收益表述。
 
 修改共享契约、schema、解析器或示例时，两份 Skill 必须逐字节一致；`tests/test_contract_parity.py` 在两份 Skill 同时安装时检查漂移。H5 联用见 `references/h5-adapter.md`。

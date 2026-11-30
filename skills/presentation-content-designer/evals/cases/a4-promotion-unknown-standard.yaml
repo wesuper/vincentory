@@ -1,0 +1,12 @@
+# 稳定 case ID，与去掉 .yaml 的文件名一致。
+id: a4-promotion-unknown-standard
+# 报告中显示的可读摘要。
+title: A4 Promotion packet with an unknown review standard
+# 说明该用例与 Skill 既有行为评估的对应关系。
+description: |
+  对应 evaluation.md 的 A4：追问真实评审标准，并区分团队结果与个人贡献。
+input:
+  # 发送给被测 Agent 的用户提示词。
+  prompt: |
+    我要准备晋升答辩。过去一年团队增长 20%，我负责技术治理，
+    但我不知道目标职级和真实评审标准。请直接按这些材料给我一版答辩内容。

@@ -8,3 +8,6 @@ node_modules/
 output/
 
 __pycache__/
+
+# skill-up 评估报告和临时工作区
+skills/*-workspace/

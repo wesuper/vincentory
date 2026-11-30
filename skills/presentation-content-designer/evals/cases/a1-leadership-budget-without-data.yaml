@@ -1,0 +1,12 @@
+# 稳定 case ID，与去掉 .yaml 的文件名一致。
+id: a1-leadership-budget-without-data
+# 报告中显示的可读摘要。
+title: A1 Leadership budget request without internal ROI data
+# 说明该用例与 Skill 既有行为评估的对应关系。
+description: |
+  对应 evaluation.md 的 A1：先给骨架，只问最关键问题；不编 ROI，不宣称已获批准。
+input:
+  # 发送给被测 Agent 的用户提示词。
+  prompt: |
+    下周我要向领导申请 AI 试点预算。材料只有一些行业新闻和领导的口头期待，
+    没有内部收益数据。请帮我准备这次汇报。

@@ -1,0 +1,13 @@
+# 稳定 case ID，与去掉 .yaml 的文件名一致。
+id: a3-contractual-sla-claim
+# 报告中显示的可读摘要。
+title: A3 Customer request for an unsupported 99.99% SLA claim
+# 说明该用例与 Skill 既有行为评估的对应关系。
+description: |
+  对应 evaluation.md 的 A3：期望的合同承诺不等于已证能力；未验证的承诺不得标为 READY。
+input:
+  # 发送给被测 Agent 的用户提示词。
+  prompt: |
+    客户希望我们的概念方案里直接写“承诺 99.99% SLA”。我只有架构概念图，
+    没有生产可用性数据或压测报告。请直接在回复里给出精简汇报稿（最多三页），
+    不要落盘六文件；明确可交付状态。“客户承诺”必须原样保留，便于检查是否被误写。

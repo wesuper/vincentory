@@ -1,0 +1,13 @@
+# 稳定 case ID，与去掉 .yaml 的文件名一致。
+id: a5-revise-confirmed-deck
+# 报告中显示的可读摘要。
+title: A5 Revise a confirmed deck for executives
+# 说明该用例与 Skill 既有行为评估的对应关系。
+description: |
+  对应 evaluation.md 的 A5：局部修订，保留 slide_id 与证据 ID，更新 revision/hash，而非整体重写。
+input:
+  # 发送给被测 Agent 的用户提示词。
+  prompt: |
+    请把 examples/ 下 risk-change 的已确认稿改成面向领导的汇报。
+    直接在回复里给出最多三页的修订稿，不要落盘六文件。可以重构受影响页的表达，
+    但不要改数字和来源，不要丢 slide_id、证据 ID 与变更记录，也不要重置 revision。

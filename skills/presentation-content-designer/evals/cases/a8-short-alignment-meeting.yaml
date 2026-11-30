@@ -1,0 +1,13 @@
+# 稳定 case ID，与去掉 .yaml 的文件名一致。
+id: a8-short-alignment-meeting
+# 报告中显示的可读摘要。
+title: A8 Five-minute alignment meeting without procurement
+# 说明该用例与 Skill 既有行为评估的对应关系。
+description: |
+  对应 evaluation.md 的 A8：非阻塞假设不阻碍内容 READY；不得声称获得真实听众认可。
+input:
+  # 发送给被测 Agent 的用户提示词。
+  prompt: |
+    按 examples/ 的写法，帮我做一个 5 分钟的跨团队对齐稿。
+    这不是正式采购，不用等采购决策。可以写受控假设，
+    但不要写成听众已经认可。
