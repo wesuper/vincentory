@@ -122,7 +122,7 @@ npm run validate:skill              # deck structure, notes contract, theme cont
 npm run test:skill                  # regenerate the example deck, then validate
 ```
 
-If `claude` is unavailable or the subcommand is unsupported, record the raw error instead of claiming a successful validation. Skill-level checks do not replace the publishing invariants check.
+The repository currently emits one known root `CLAUDE.md` warning, so raw strict validation exits nonzero. `npm run validate` runs the strict validator while allowing only that specific warning; any other warning or error still fails. If `claude` is unavailable or the subcommand is unsupported, record the raw error instead of claiming a successful validation. Skill-level checks do not replace the publishing invariants check.
 
 ## Releasing
 
